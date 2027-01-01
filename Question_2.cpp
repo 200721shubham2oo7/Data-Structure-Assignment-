@@ -1,20 +1,16 @@
 #include <iostream>
 using namespace std;
-
 struct Node {
     int data;
     Node* next;
 };
-
 Node* head = NULL;
-
-void insert() {
+void insertBeginning() {
     int value;
-    cout << "Enter value: ";
+    cout << "Enter element: ";
     cin >> value;
     Node* newNode = new Node;
     newNode->data = value;
-
     if (head == NULL) {
         head = newNode;
         newNode->next = head;
@@ -27,12 +23,11 @@ void insert() {
         temp->next = newNode;
         head = newNode;
     }
-    cout << "Inserted successfully\n";
+    cout << "Node added at beginning\n";
 }
-
-void deleteLast() {
+void removeLast() {
     if (head == NULL) {
-        cout << "List is empty\n";
+        cout << "Circular list is empty\n";
         return;
     }
     if (head->next == head) {
@@ -47,20 +42,19 @@ void deleteLast() {
         temp->next = head;
         delete last;
     }
-    cout << "Last node deleted\n";
+    cout << "Last node removed successfully\n";
 }
-
 int main() {
     int choice;
     do {
-        cout << "\n1. Insert at beginning\n2. Delete last\n3. Exit\n";
-        cout << "Enter choice: ";
+        cout << "\n1. Add at beginning\n2. Remove last\n3. Exit\n";
+        cout << "Enter option: ";
         cin >> choice;
         switch (choice) {
-            case 1: insert(); break;
-            case 2: deleteLast(); break;
+            case 1: insertBeginning(); break;
+            case 2: removeLast(); break;
             case 3: break;
-            default: cout << "Invalid choice\n";
+            default: cout << "Wrong choice\n";
         }
     } while (choice != 3);
     return 0;
